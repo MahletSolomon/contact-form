@@ -1,70 +1,67 @@
-# Getting Started with Create React App
+# Contact Form
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A responsive React contact form that uses `react-hook-form` for state management and validation. Users can submit their name, email, and a message. Client-side safeguards prevent empty submissions and enforce a valid email format while providing helpful error and success messaging.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- Built with React 18 and `react-hook-form` for declarative state handling
+- Required-field and email-pattern validation with accessible error messages
+- Success feedback after valid submissions and automatic field resets
+- Modern, responsive styling without external CSS frameworks
+- Automated tests covering validation rules and submission behavior
 
-### `npm start`
+## Getting Started
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Prerequisites
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- Node.js 18+
+- npm 9+
 
-### `npm test`
+### Installation
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+npm install
+```
 
-### `npm run build`
+### Run the development server
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm start
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Visit `http://localhost:3000` to interact with the form.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Run tests
 
-### `npm run eject`
+```bash
+npm test
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+The test suite verifies required-field validation, email formatting, and successful submission handling.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Build for production
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+npm run build
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Project Structure
 
-## Learn More
+```
+src/
+├── App.css          # Global styles and form layout
+├── App.js           # Root component that renders the contact form
+├── App.test.js      # Validation and submission tests
+├── ContactForm.js   # Form component using react-hook-form
+└── ...CRA defaults
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Testing Strategy
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+The tests mimic real user behavior:
 
-### Code Splitting
+- Submitting with empty inputs shows every required-field error.
+- Entering an invalid email triggers the email-pattern error message.
+- Valid submissions show the success message and clear the form inputs.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+These checks keep regressions out of the validation logic and ensure users cannot submit incomplete or malformed data.
